@@ -51,7 +51,7 @@ if __name__ == "__main__":
         
         try: 
             user_choice = int(input("Enter choice: "))
-            if not user_choice in range(0, 5):
+            if not user_choice in range(0, 6):
                 raise ValueError("Input range should be 0 to 4")
         except Exception as e:
             print(f"Wrong input. Error - {e}")
@@ -77,7 +77,8 @@ if __name__ == "__main__":
             delete_task(task_key)
             print("----+" * 5)
         # Exit App
-        elif user_choice == 0:
+        elif user_choice in (0, 5):
+            print("Exiting app..")
             exit()
 
 
