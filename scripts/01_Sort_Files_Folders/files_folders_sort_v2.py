@@ -48,6 +48,7 @@ dirs_map = {
     "PowerBI Files": ".pbix",
     "SQL Files": ".sql",
     "Log Files": ".log",
+    "Programming Files": [".html", ".htm", ".md", ".css"],
     "Other Files": ".*"
 }
 
@@ -65,19 +66,23 @@ def create_folders():
             print(f"Cannot make director {c_path + dir} - {e}")
 
 def check_file_exists(c_path, dir, file):
+    print("Checking if file exists")
     file_path = pathlib.Path(c_path) / dir / file #os.path.join(c_path, dir, file)
     file_path = file_path.as_posix()
-    print("in check file exists function.")
-    print(file_path)
+    # print("in check file exists function.")
+    # print(file_path)
+    print("before if else")
     if pathlib.Path.exists(file_path):
+        print(f"{file} exists.")
         # check file modification time 
-        print("STATS...")
-        stats = os.stat(file)
-        print(f"Last Modified: {datetime.fromtimestamp(stats.st_mtime_ns)}")
+        # print("STATS...")
+        # stats = os.stat(file)
+        # print(f"Last Modified: {datetime.fromtimestamp(stats.st_mtime_ns)}")
         return True 
     else:
-        print("its else")
-    return False
+        # print("its else")
+        print("returning false")
+        return False
 
 def files_sorter(dir, extn):
     '''
@@ -89,11 +94,13 @@ def files_sorter(dir, extn):
             if os.path.isfile(c_path + file):
                 file_extn = "." +  file.split(".")[-1]
                 if file_extn == extn or file_extn in extn:
+                    # shutil.copy(c_path + file, c_path + dir)
+                    # shutil.move(c_path + file, c_path + archive_folder)
                     # test
                     print(c_path + file)
-                    # Check if file already present in destination folder
+                    # # Check if file already present in destination folder
                     if not check_file_exists(c_path, dir, file):
-                        print(f"Copying file.. {file}")
+                        print(f"File doesn't exists. Copying file.. {file}")
                         shutil.copy(c_path + file, c_path + dir)
                         shutil.move(c_path + file, c_path + archive_folder)
                     else:
