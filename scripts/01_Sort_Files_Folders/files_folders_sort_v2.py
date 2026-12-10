@@ -11,6 +11,8 @@ today = datetime.today().date()
 
 today = today.strftime("%m%d%Y")
 
+timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
+
 drive = "C:"
 # drive = "D:"
 
@@ -69,10 +71,10 @@ def check_file_exists(c_path, dir, file):
     print("Checking if file exists")
     file_path = pathlib.Path(c_path) / dir / file #os.path.join(c_path, dir, file)
     file_path = file_path.as_posix()
-    # print("in check file exists function.")
-    # print(file_path)
+    print(file_path)
     print("before if else")
-    if pathlib.Path.exists(file_path):
+    # if pathlib.Path.exists(file_path):
+    if os.path.exists(file_path):
         print(f"{file} exists.")
         # check file modification time 
         # print("STATS...")
@@ -90,7 +92,7 @@ def files_sorter(dir, extn):
     '''
     for file in files_list:
         try: 
-            file = str(file).lower()
+            file = str(file)
             if os.path.isfile(c_path + file):
                 file_extn = "." +  file.split(".")[-1]
                 if file_extn == extn or file_extn in extn:
@@ -105,6 +107,8 @@ def files_sorter(dir, extn):
                         shutil.move(c_path + file, c_path + archive_folder)
                     else:
                         print(f"File already exists - {file}")
+                        # Update code to move files with timestamp
+
         except Exception as e:
             print(f"Error while copying/moving {file} - {e}")
 
