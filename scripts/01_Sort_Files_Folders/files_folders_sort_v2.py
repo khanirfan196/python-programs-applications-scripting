@@ -49,6 +49,7 @@ dirs_map = {
     "Image Files": [".jpeg", ".png", ".jpg", ".svg"],
     "PowerBI Files": ".pbix",
     "SQL Files": ".sql",
+    "Database Files": [".dbc", ".db"],
     "Log Files": ".log",
     "Programming Files": [".html", ".htm", ".md", ".css"],
     "Other Files": ".*"
@@ -107,11 +108,15 @@ def files_sorter(dir, extn):
                         shutil.move(c_path + file, c_path + archive_folder)
                     else:
                         print(f"File already exists - {file}")
-                        # Update code to move files with timestamp
+                        name, extension = os.path.splitext(file)
+                        timestamped_file = f"{name}_{timestamp}{extension}"
+                        print(f"Copying with timestamp.. {timestamped_file}")
+                        shutil.copy(os.path.join(c_path, file), os.path.join(c_path, dir, timestamped_file))
+                        shutil.move(os.path.join(c_path, file), os.path.join(c_path, archive_folder, timestamped_file))
+                        
 
         except Exception as e:
             print(f"Error while copying/moving {file} - {e}")
-
 
 def folders_sorter():
     '''
